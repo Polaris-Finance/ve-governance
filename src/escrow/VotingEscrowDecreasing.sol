@@ -560,10 +560,10 @@ contract VotingEscrowDecreasing is
 
     // When withdrawing, we want to check current timestamp, not next checkpoint
     function isLockCurrentlyExpired(uint256 _tokenId) public view returns (bool) {
-        LockedBalanceDecreasing memory locked_ = _locked[_tokenId];
-        uint256 start = locked_.lockedBalance.start;
+        LockedBalance memory lockedBalance_ = _locked[_tokenId].lockedBalance;
+        uint256 start = lockedBalance_.start;
         uint256 maxTime = IEscrowCurve(curve).maxTime();
-        uint256 amount = locked_.lockedBalance.amount;
+        uint256 amount = lockedBalance_.amount;
         return _isLockExpired(start, block.timestamp, maxTime, amount);
     }
 
