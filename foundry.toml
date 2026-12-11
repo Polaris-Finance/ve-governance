@@ -17,10 +17,11 @@ src = "src"
 test = "test"
 verbosity = 3
 evm_version = "shanghai"
-ffi = true
 ast = true
 build_info = true
 extra_output = ["storageLayout"]
+
+[profile.ci]
 
 [profile.gas-report]
 fuzz = { runs = 128 }
